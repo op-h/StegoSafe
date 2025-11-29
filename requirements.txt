@@ -1,0 +1,7 @@
+flask
+pillow
+pycryptodome
+openai
+numpy
+requests
+gunicorn

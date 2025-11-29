@@ -1,0 +1,223 @@
+/* StegoSafe Pro Theme */
+:root {
+    --primary: #00ff88;
+    --primary-dim: rgba(0, 255, 136, 0.1);
+    --bg: #0f0f0f;
+    --panel: rgba(30, 30, 30, 0.7);
+    --text: #e0e0e0;
+    --border: rgba(255, 255, 255, 0.15);
+    --glass: blur(12px);
+}
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 20%);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: clamp(20px, 4vw, 40px) clamp(10px, 3vw, 20px);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 0 0 20px var(--primary-dim);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: clamp(0.3rem, 1vw, 0.5rem);
+    font-size: clamp(2rem, 5vw, 3rem);
+    word-wrap: break-word;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: clamp(1px, 0.5vw, 2px);
+    text-transform: uppercase;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 3vw, 30px);
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--panel);
+    backdrop-filter: var(--glass);
+    -webkit-backdrop-filter: var(--glass);
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-top: 0;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 500;
+    font-size: clamp(0.85rem, 2vw, 0.9rem);
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+/* Improved Input/Select Styling */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: all 0.2s;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+/* Fix for Select Dropdown Options */
+select option {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 0 2px var(--primary-dim);
+}
+
+button {
+    background: var(--primary);
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 30px;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    padding: 14px 24px;
+    width: 100%;
+    max-height: 52px;
+    border-radius: 8px;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+button:hover {
+    background: #00cc6a;
+    box-shadow: 0 0 20px var(--primary);
+    transform: scale(1.02);
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    margin-top: clamp(3rem, 5vw, 4rem);
+    color: #555;
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+    border-top: 1px solid var(--border);
+    padding-top: clamp(15px, 3vw, 20px);
+    word-wrap: break-word;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px dashed var(--border);
+    min-height: 60px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+#result .message-label {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#result .message-content {
+    background: rgba(0, 255, 136, 0.05);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--primary);
+    color: #fff;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+#result img {
+    max-width: 100%;
+    max-height: 400px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 15px var(--primary-dim);
+    object-fit: contain;
+}
+
+/* Constrain uploaded images */
+input[type="file"] {
+    cursor: pointer;
+}
+
+small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+}
